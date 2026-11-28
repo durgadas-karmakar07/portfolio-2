@@ -82,7 +82,15 @@ test('POST /api/contact works end-to-end in dry-run mode', async () => {
   assert.equal(data.ok, true);
 });
 
-test('GET /api/contact is rejected', async () => {
+test('GET /api/contact reports the configuration status', async () => {
   const res = await fetch(`${base}/api/contact`);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.configured, true);
+  assert.equal(data.dryRun, true);
+});
+
+test('PUT /api/contact is rejected', async () => {
+  const res = await fetch(`${base}/api/contact`, { method: 'PUT' });
   assert.equal(res.status, 405);
 });

@@ -200,11 +200,45 @@ test('CORS: allowed origin gets headers, unknown origin is refused', async () =>
   assert.equal(same.status, 200, 'same-origin requests are always allowed');
 });
 
-test('only POST and OPTIONS are accepted', async () => {
-  const res = await handleContactRequest({ method: 'GET', env: ENV });
+test('GET reports the configuration status without revealing secrets', async () => {
+  const ok = await handleContactRequest({ method: 'GET', env: ENV });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.configured, true);
+  assert.equal(ok.body.problems, undefined);
+
+  const missing = await handleContactRequest({ method: 'GET', env: { GMAIL_USER: 'owner@gmail.com' } });
+  assert.equal(missing.body.configured, false);
+  assert.deepEqual(missing.body.problems, ['GMAIL_APP_PASSWORD is not set']);
+  assert.doesNotMatch(JSON.stringify(missing.body), /owner@gmail\.com/);
+
+  const short = await handleContactRequest({ method: 'GET', env: { ...ENV, GMAIL_APP_PASSWORD: 'abcd' } });
+  assert.match(short.body.problems.join(' '), /too short/);
+  assert.doesNotMatch(JSON.stringify(short.body), /abcd/);
+});
+
+test('unsupported methods get 405', async () => {
+  const res = await handleContactRequest({ method: 'PUT', env: ENV });
   assert.equal(res.status, 405);
 });
 
-test('app password spaces are stripped', () => {
+test('not-configured POST names the missing settings', async () => {
+  const res = await post(valid(), { transport: fakeTransport(), env: { GMAIL_USER: '', GMAIL_APP_PASSWORD: '' } });
+  assert.equal(res.status, 500);
+  assert.equal(res.body.code, 'NOT_CONFIGURED');
+  assert.deepEqual(res.body.problems, ['GMAIL_USER is not set', 'GMAIL_APP_PASSWORD is not set']);
+});
+
+test('app password spaces and pasted quotes are stripped', () => {
   assert.equal(readConfig(ENV).pass, 'abcdefghijklmnop');
+  const quoted = readConfig({ GMAIL_USER: ' "owner@gmail.com" ', GMAIL_APP_PASSWORD: "'abcd efgh ijkl mnop'" });
+  assert.equal(quoted.user, 'owner@gmail.com');
+  assert.equal(quoted.pass, 'abcdefghijklmnop');
+});
+
+test('the GitHub Pages site is allowed by default', () => {
+  assert.deepEqual(readConfig({}).allowedOrigins, ['https://durgadas-karmakar07.github.io']);
+  assert.deepEqual(readConfig({ ALLOWED_ORIGINS: 'https://a.example, https://b.example/' }).allowedOrigins, [
+    'https://a.example',
+    'https://b.example',
+  ]);
 });

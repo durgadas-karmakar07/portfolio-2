@@ -2,7 +2,7 @@
 
 Personal portfolio of **Durgadas Karmakar**, final-year B.Tech IT student (2027) and full-stack & Flutter developer.
 
-**Live:** [durgadas-karmakar07.github.io/portfolio-2](https://durgadas-karmakar07.github.io/portfolio-2/)
+**Live:** [durgadaskarmakarportfolio.netlify.app](https://durgadaskarmakarportfolio.netlify.app/) · [durgadas-karmakar07.github.io/portfolio-2](https://durgadas-karmakar07.github.io/portfolio-2/)
 
 ![Portfolio preview](public/assets/og-image.jpg)
 
@@ -59,18 +59,19 @@ npm start                   # http://localhost:3000
 ## Deploy on Netlify
 
 1. On [app.netlify.com](https://app.netlify.com), choose **Add new site > Import an existing project** and pick this GitHub repository. The settings are read from `netlify.toml` (publish directory `public`, functions in `netlify/functions`).
-2. In **Site configuration > Environment variables**, add:
+2. In **Site configuration > Environment variables**, add (scope **All scopes**, same value for all deploy contexts):
 
    | Variable | Value |
    | --- | --- |
    | `GMAIL_USER` | the Gmail address that sends the emails |
-   | `GMAIL_APP_PASSWORD` | the 16-character App Password |
-   | `ALLOWED_ORIGINS` | `https://durgadas-karmakar07.github.io` |
-   | `SITE_URL` (optional) | link used in the auto-reply |
+   | `GMAIL_APP_PASSWORD` | the 16-character App Password (no quotes) |
    | `CONTACT_TO` (optional) | where messages are delivered (defaults to `GMAIL_USER`) |
+   | `SITE_URL` (optional) | link used in the auto-reply |
+   | `ALLOWED_ORIGINS` (optional) | extra sites allowed to call the API (GitHub Pages is allowed by default) |
 
-3. Trigger a redeploy. The contact form on Netlify posts to `/api/contact`.
-4. The GitHub Pages copy cannot run server code, so it posts to the Netlify Function instead. If the Netlify site is not called `durgadas-karmakar`, update the `contact-endpoint` meta tag in `public/index.html`.
+3. **Redeploy** (Deploys > Trigger deploy > Deploy site). Netlify only passes new or changed variables to the function after a fresh deploy.
+4. Open [`/api/contact`](https://durgadaskarmakarportfolio.netlify.app/api/contact) in a browser: it shows `"configured": true`, or the names of the settings that are still missing. Secret values are never shown.
+5. The GitHub Pages copy cannot run server code, so it posts to `https://durgadaskarmakarportfolio.netlify.app/api/contact` (the `contact-endpoint` meta tag in `public/index.html`).
 
 ## How the contact form is protected
 
