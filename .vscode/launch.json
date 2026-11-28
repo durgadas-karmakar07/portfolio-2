@@ -1,28 +1,26 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    // Start the site first with "npm start" (or "npm run dry-run"), then use these to debug in Chrome.
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Launch index.html (Direct)",
+            "name": "Chrome: portfolio on localhost:3000",
             "type": "chrome",
             "request": "launch",
-            "file": "${workspaceFolder}/index.html"
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}/public"
         },
         {
-            "name": "Launch Chrome against localhost",
-            "type": "chrome",
+            "name": "Node: dev server (dry run, no emails sent)",
+            "type": "node",
             "request": "launch",
-            "url": "http://localhost:8080",
-            "webRoot": "${workspaceFolder}"
+            "program": "${workspaceFolder}/server.mjs",
+            "args": ["--dry-run"]
         },
         {
-            "name": "Launch Chrome with Live Server (5500)",
+            "name": "Chrome: open public/index.html directly",
             "type": "chrome",
             "request": "launch",
-            "url": "http://127.0.0.1:5500/index.html",
-            "webRoot": "${workspaceFolder}"
+            "file": "${workspaceFolder}/public/index.html"
         }
     ]
 }

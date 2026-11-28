@@ -1,0 +1,21 @@
+{
+  "name": "durgadas-karmakar-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfolio of Durgadas Karmakar with a Gmail-powered contact form (Netlify Functions + Nodemailer).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "dry-run": "node server.mjs --dry-run",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "author": "Durgadas Karmakar",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  }
+}

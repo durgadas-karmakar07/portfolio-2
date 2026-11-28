@@ -34,8 +34,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload your entire repository since it's a static site
-          path: '.'
+          # Only the website itself; server code, tests and config stay out of GitHub Pages
+          path: 'public'
 
       - name: Deploy to GitHub Pages
         id: deployment

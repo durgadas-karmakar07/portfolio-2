@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://durgadas-karmakar07.github.io/portfolio-2/sitemap.xml
