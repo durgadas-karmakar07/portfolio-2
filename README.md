@@ -1,4 +1,4 @@
-# Durgadas Karmakar | Portfolio
+## Durgadas Karmakar | Portfolio
 
 Personal portfolio of **Durgadas Karmakar**, final-year B.Tech IT student (2027) and full-stack & Flutter developer.
 
