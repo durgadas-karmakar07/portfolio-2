@@ -41,9 +41,8 @@
   --radius-control: 6px;
   --radius-surface: 12px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* the frosted layer the content scrolls on, over the fixed photo */
-  --veil: rgba(8, 12, 23, 0.64);
-  --veil-blur: blur(24px) saturate(170%);
+  /* a light, see-through shade the content scrolls on, over the fixed photo */
+  --veil: rgba(6, 9, 18, 0.5);
 }
 
 body[data-time="day"] { --accent: #9fd0ff; }
@@ -463,29 +462,27 @@ main { position: relative; z-index: 1; }
 /* --------------------------------------------------------------------------
    Sections on the ground
    -------------------------------------------------------------------------- */
-/* Each section is a frosted layer over the fixed photo: the photo's colours show
-   through, softened, and the text keeps at least 4.5:1 contrast on any photo. */
+/* The sections are see-through: the photo stays sharp and visible behind them.
+   A light shade and a soft text shadow keep the words readable on any photo. */
 .section {
-  /* lighter secondary text, so it stays readable on the see-through layer */
-  --text-2: #d5dce8;
-  --text-3: #ccd4e2;
+  /* lighter secondary text, so it stays readable over the photo */
+  --text-2: #dde3ee;
+  --text-3: #d2d9e6;
   position: relative;
   padding: clamp(72px, 10vw, 128px) var(--gutter);
   background: var(--veil);
-  -webkit-backdrop-filter: var(--veil-blur);
-  backdrop-filter: var(--veil-blur);
+  text-shadow: 0 1px 3px rgba(4, 6, 13, 0.7), 0 0 12px rgba(4, 6, 13, 0.45);
 }
 
-.hero + .section,
+/* no hard edge where the photo meets the first section */
+.hero + .section { background: linear-gradient(180deg, rgba(6, 9, 18, 0) 0, var(--veil) clamp(72px, 10vw, 128px)); }
 .section + .section { border-top: 1px solid var(--line); }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root { --veil: rgba(8, 12, 23, 0.88); }
-}
+/* solid things keep crisp text */
+.section :is(.button, input, textarea, .contact-form, .cert-card, .modal) { text-shadow: none; }
 
 @media (prefers-reduced-transparency: reduce) {
   :root { --veil: var(--ground); }
-  .section { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 .section-grid {
@@ -975,7 +972,6 @@ main { position: relative; z-index: 1; }
   .hero { min-height: auto; padding-top: calc(var(--header-h) + 40px); }
   .place { width: 100%; }
   .hero-scrim { background: linear-gradient(180deg, rgba(5, 8, 16, 0.72) 0%, rgba(5, 8, 16, 0.5) 45%, rgba(5, 8, 16, 0.62) 75%, rgba(5, 8, 16, 0.7) 100%); }
-  :root { --veil-blur: blur(16px) saturate(170%); }
   .hero-actions .button { flex: 1 1 200px; }
 
   .work-item { grid-template-columns: 1fr; gap: 14px; }

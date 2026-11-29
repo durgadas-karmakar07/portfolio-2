@@ -61,7 +61,7 @@ The page opens on real photographs of beautiful places, from Pangong Tso and Spi
 | Photos | Real photographs from Wikimedia Commons, resized to WebP with [sharp](https://sharp.pixelplumbing.com/) |
 | Contact API | Node.js, [Nodemailer](https://nodemailer.com/) over Gmail SMTP |
 | Hosting | Netlify (site and serverless functions), GitHub Pages (static copy) |
-| Tests and CI | Node's built-in test runner, GitHub Actions, Dependabot |
+| Tests and CI | Node's built-in test runner, GitHub Actions |
 
 The only runtime dependency is `nodemailer`.
 
@@ -168,7 +168,7 @@ Locally these live in `.env`, which is listed in `.gitignore` and never committe
 ### Secrets and dependencies
 
 - Gmail credentials live only in the git-ignored `.env` file and in Netlify's environment settings. A test scans the repository for anything that looks like an app password.
-- One runtime dependency (`nodemailer`). `npm audit` runs in CI, and Dependabot proposes updates every week.
+- One runtime dependency (`nodemailer`). `npm audit` runs in CI on every push.
 - The GitHub Actions workflows use read-only permissions where possible.
 
 ### Privacy
