@@ -44,4 +44,13 @@ export default async function contact(req, context) {
   });
 }
 
-export const config = { path: '/api/contact' };
+export const config = {
+  path: '/api/contact',
+  // Netlify's own rate limit (shared by all function instances): 5 requests per minute per IP.
+  // The handler also limits per IP, per email address and overall.
+  rateLimit: {
+    windowLimit: 5,
+    windowSize: 60,
+    aggregateBy: ['ip', 'domain'],
+  },
+};

@@ -5,54 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page not found | Durgadas Karmakar</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#060913">
+  <meta name="theme-color" content="#080c17">
   <style>
+    @font-face {
+      font-family: 'Archivo';
+      src: url('/fonts/archivo-latin-variable.woff2') format('woff2'), url('/portfolio-2/fonts/archivo-latin-variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-display: swap;
+    }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 30%, #13213d 0%, #060913 70%);
-      color: #e2e8f0;
-      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #04060d 0%, #0b1432 58%, #4a5fa3 100%);
+      color: #e9eef7;
+      font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
-    main { max-width: 460px; }
-    .code {
-      font-size: 88px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.04em;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    h1 { margin: 12px 0 8px; font-size: 24px; color: #fff; }
-    p { margin: 0 0 24px; color: #94a3b8; line-height: 1.6; }
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: #38bdf8;
-      color: #04121f;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .btn:hover, .btn:focus-visible { background: #7dd3fc; }
-    .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .alt { display: block; margin-top: 18px; font-size: 13px; color: #94a3b8; }
-    .alt a { color: #7dd3fc; }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: min(1200px, 100%); margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px); }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; font-stretch: 82%; line-height: 1.05; }
+    p { max-width: 40ch; margin: 14px 0 28px; color: #aab5c9; font-size: 1.0625rem; line-height: 1.6; }
+    a { display: inline-flex; align-items: center; width: fit-content; min-height: 48px; padding: 0 22px; border-radius: 6px; background: #b4c2ff; color: #0a0f1c; font-weight: 600; text-decoration: none; }
+    a:hover { background: #cdd7ff; }
+    a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+    .horizon { overflow: hidden; height: clamp(90px, 20vw, 220px); }
+    .horizon span { display: block; width: min(1200px, 100%); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); color: #080c17; font-size: clamp(5rem, 22vw, 16rem); font-weight: 800; font-stretch: 72%; line-height: 0.8; transform: translateY(0.09em); }
+    footer { height: 25vh; background: #080c17; }
   </style>
 </head>
 <body>
   <main>
-    <div class="code" aria-hidden="true">404</div>
-    <h1>Page not found</h1>
-    <p>The page you are looking for does not exist or has moved.</p>
-    <a class="btn" href="./">Back to the portfolio</a>
-    <span class="alt">or open <a href="https://durgadas-karmakar07.github.io/portfolio-2/">durgadas-karmakar07.github.io/portfolio-2</a></span>
+    <h1>This page doesn't exist</h1>
+    <p>The link may be old, or the address may have a typo. The rest of the portfolio is one click away.</p>
+    <a href="https://durgadaskarmakarportfolio.netlify.app/">Go to the homepage</a>
   </main>
+  <div class="horizon" aria-hidden="true"><span>404</span></div>
+  <footer></footer>
 </body>
 </html>

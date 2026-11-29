@@ -13,9 +13,12 @@ before(async () => {
   ({ default: contact, config } = await import('../netlify/functions/contact.mjs'));
 });
 
-test('is mounted at /api/contact', () => {
+test('is mounted at /api/contact with a Netlify rate limit', () => {
   assert.equal(config.path, '/api/contact');
+  assert.equal(config.rateLimit.windowLimit, 5);
+  assert.equal(config.rateLimit.windowSize, 60);
 });
+
 
 test('answers the CORS preflight from the GitHub Pages copy of the site', async () => {
   const res = await contact(

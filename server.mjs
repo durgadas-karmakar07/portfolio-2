@@ -1,8 +1,9 @@
 /**
  * Local development server.
  *
- *   npm start          serves ./public on http://localhost:3000 and handles POST /api/contact
- *   npm run dry-run    same, but emails are printed to the terminal instead of being sent
+ *   npm start          serves ./public on http://localhost:3000 with the same
+ *                      security headers as Netlify, plus /api/contact
+ *   npm run dry-run    same, but contact emails are printed instead of being sent
  *
  * Gmail credentials are read from the git-ignored .env file (see .env.example).
  */
@@ -24,21 +25,52 @@ const { handleContactRequest, readConfig, isConfigured, LIMITS } = await import(
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 
-// Use the same Content-Security-Policy as production (netlify.toml) so problems show up locally.
-const CSP = (() => {
+/**
+ * Reads the [[headers]] rules from netlify.toml so local responses carry exactly
+ * the production headers (CSP, HSTS, etc.). Supports "/*" and "/folder/*" patterns.
+ */
+function loadHeaderRules() {
   try {
     const toml = readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
-    return toml.match(/Content-Security-Policy\s*=\s*"([^"]+)"/)?.[1] || '';
+    return toml
+      .split('[[headers]]')
+      .slice(1)
+      .map((block) => {
+        const pattern = block.match(/for\s*=\s*"([^"]+)"/)?.[1];
+        const values = {};
+        const section = block.split('[headers.values]')[1] || '';
+        for (const line of section.split('\n')) {
+          const match = line.match(/^\s*([A-Za-z0-9-]+)\s*=\s*"(.*)"\s*$/);
+          if (match) values[match[1]] = match[2];
+        }
+        return pattern ? { pattern, values } : null;
+      })
+      .filter(Boolean);
   } catch {
-    return '';
+    return [];
   }
-})();
+}
+
+const HEADER_RULES = loadHeaderRules();
+
+function headersFor(pathname) {
+  const out = {};
+  for (const { pattern, values } of HEADER_RULES) {
+    const prefix = pattern.endsWith('*') ? pattern.slice(0, -1) : pattern;
+    if (pattern.endsWith('*') ? pathname.startsWith(prefix) : pathname === pattern) Object.assign(out, values);
+  }
+  // Local development runs over plain HTTP, where HSTS and upgrade-insecure-requests do not apply.
+  delete out['Strict-Transport-Security'];
+  if (out['Content-Security-Policy']) {
+    out['Content-Security-Policy'] = out['Content-Security-Policy'].replace(/;\s*upgrade-insecure-requests/, '');
+  }
+  return out;
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -49,13 +81,8 @@ const MIME = {
   '.pdf': 'application/pdf',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
-};
-
-const baseHeaders = {
-  'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  ...(CSP ? { 'Content-Security-Policy': CSP } : {}),
 };
 
 function readBody(req, limit) {
@@ -76,6 +103,11 @@ function readBody(req, limit) {
   });
 }
 
+function send(res, result) {
+  res.writeHead(result.status, result.headers);
+  res.end(result.body === null || result.body === undefined ? undefined : JSON.stringify(result.body));
+}
+
 async function serveStatic(req, res, pathname) {
   let decoded;
   try {
@@ -83,10 +115,10 @@ async function serveStatic(req, res, pathname) {
   } catch {
     decoded = '/';
   }
-  // Resolve inside /public only, so files like .env can never be served.
+  // Resolve inside /public only, so files such as .env can never be served.
   let filePath = path.normalize(path.join(PUBLIC_DIR, decoded));
   if (filePath !== PUBLIC_DIR && !filePath.startsWith(PUBLIC_DIR + path.sep)) {
-    res.writeHead(403, { ...baseHeaders, 'Content-Type': 'text/plain; charset=utf-8' }).end('Forbidden');
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Forbidden');
     return;
   }
 
@@ -95,14 +127,14 @@ async function serveStatic(req, res, pathname) {
     if (info.isDirectory()) filePath = path.join(filePath, 'index.html');
     const data = await readFile(filePath);
     res.writeHead(200, {
-      ...baseHeaders,
+      ...headersFor(pathname),
       'Content-Type': MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
       'Cache-Control': 'no-store',
     });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch {
     const notFound = await readFile(path.join(PUBLIC_DIR, '404.html')).catch(() => Buffer.from('Not found'));
-    res.writeHead(404, { ...baseHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.writeHead(404, { ...headersFor(pathname), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(req.method === 'HEAD' ? undefined : notFound);
   }
 }
@@ -115,24 +147,21 @@ const server = http.createServer(async (req, res) => {
     try {
       if (req.method === 'POST') body = await readBody(req, LIMITS.bodyBytes + 1024);
     } catch (error) {
-      res.writeHead(error.status || 400, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ ok: false, error: 'Your message is too large.' }));
+      send(res, { status: error.status || 400, headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: { ok: false, error: 'Your message is too large.' } });
       return;
     }
-    const result = await handleContactRequest({
+    send(res, await handleContactRequest({
       method: req.method,
       headers: req.headers,
       body,
       ip: req.socket.remoteAddress || 'unknown',
       host: req.headers.host,
-    });
-    res.writeHead(result.status, result.headers);
-    res.end(result.body === null ? undefined : JSON.stringify(result.body));
+    }));
     return;
   }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { ...baseHeaders, Allow: 'GET, HEAD' }).end();
+    res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
   await serveStatic(req, res, url.pathname);

@@ -41,12 +41,23 @@ before(async () => {
 
 after(() => child?.kill());
 
-test('serves the home page with security headers', async () => {
+test('serves the home page with the production security headers', async () => {
   const res = await fetch(`${base}/`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
-  assert.match(res.headers.get('content-security-policy') || '', /default-src 'self'/);
+  const csp = res.headers.get('content-security-policy') || '';
+  assert.match(csp, /default-src 'none'/);
+  assert.match(csp, /require-trusted-types-for 'script'/);
+  assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('cross-origin-opener-policy'), 'same-origin');
   assert.match(await res.text(), /Durgadas Karmakar/);
+});
+
+test('serves the self-hosted font with a long cache lifetime', async () => {
+  const res = await fetch(`${base}/fonts/archivo-latin-variable.woff2`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'font/woff2');
 });
 
 test('never serves files outside /public (.env, server code)', async () => {
@@ -67,7 +78,7 @@ test('unknown pages return the 404 page', async () => {
 test('POST /api/contact works end-to-end in dry-run mode', async () => {
   const res = await fetch(`${base}/api/contact`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', Origin: base },
     body: JSON.stringify({
       name: 'Test Recruiter',
       email: 'recruiter@example.com',

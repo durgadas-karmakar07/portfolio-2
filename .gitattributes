@@ -1,0 +1,7 @@
+# Keep LF line endings everywhere, so the CSP hash of public/404.html's inline
+# style is the same on Windows, on GitHub and on Netlify.
+* text=auto eol=lf
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.pdf binary

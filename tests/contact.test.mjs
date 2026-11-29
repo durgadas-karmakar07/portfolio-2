@@ -43,7 +43,12 @@ const valid = (overrides = {}) => ({
 const post = (payload, extra = {}) =>
   handleContactRequest({
     method: 'POST',
-    headers: { 'content-type': 'application/json', host: 'localhost:3000', ...(extra.headers || {}) },
+    headers: {
+      'content-type': 'application/json',
+      host: 'localhost:3000',
+      origin: 'http://localhost:3000',
+      ...(extra.headers || {}),
+    },
     body: typeof payload === 'string' ? payload : JSON.stringify(payload),
     ip: extra.ip || '203.0.113.7',
     host: 'localhost:3000',
@@ -214,6 +219,32 @@ test('GET reports the configuration status without revealing secrets', async () 
   const short = await handleContactRequest({ method: 'GET', env: { ...ENV, GMAIL_APP_PASSWORD: 'abcd' } });
   assert.match(short.body.problems.join(' '), /too short/);
   assert.doesNotMatch(JSON.stringify(short.body), /abcd/);
+});
+
+test('a POST without an Origin header (a script, not a browser) is refused', async () => {
+  const transport = fakeTransport();
+  const res = await handleContactRequest({
+    method: 'POST',
+    headers: { 'content-type': 'application/json', host: 'localhost:3000' },
+    body: JSON.stringify(valid()),
+    host: 'localhost:3000',
+    env: ENV,
+    transport,
+  });
+  assert.equal(res.status, 403);
+  assert.equal(transport.sent.length, 0);
+});
+
+test('only JSON bodies are accepted', async () => {
+  const res = await post(valid(), { transport: fakeTransport(), headers: { 'content-type': 'text/plain' } });
+  assert.equal(res.status, 415);
+});
+
+test('API responses carry security headers', async () => {
+  const res = await post(valid(), { transport: fakeTransport() });
+  assert.equal(res.headers['X-Content-Type-Options'], 'nosniff');
+  assert.equal(res.headers['Cache-Control'], 'no-store');
+  assert.match(res.headers['Content-Security-Policy'], /default-src 'none'/);
 });
 
 test('unsupported methods get 405', async () => {

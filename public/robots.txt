@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://durgadas-karmakar07.github.io/portfolio-2/sitemap.xml
+Sitemap: https://durgadaskarmakarportfolio.netlify.app/sitemap.xml
