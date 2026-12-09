@@ -94,7 +94,10 @@ public/                       the website (the only folder that is deployed)
   fonts/                      Archivo variable font and its licence
   assets/                     resume PDF, portrait, certificates, social preview image
   assets/places/              background photos, 1080 px and 1920 px WebP
+  assets/projects/            one 16:10 picture per project, 640 px and 1280 px WebP
   .well-known/security.txt    how to report a security problem
+assets-src/
+  resume.html                 source of the resume PDF (print it from Chrome to A4)
 lib/
   contact.mjs                 contact form: validation, spam checks, rate limits, emails
   http.mjs                    shared CORS and security-header helpers
@@ -240,6 +243,7 @@ Every push to `main` then deploys automatically after the tests pass.
 - [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, SIL Open Font License 1.1 (see `public/fonts/Archivo-OFL.txt`).
 - Background photos: see [Photo credits](#photo-credits) below.
 - Interface icons are line icons in the style of [Lucide](https://lucide.dev/) (ISC licence); the project icons were drawn for this site.
+- Project pictures are screens of Durgadas Karmakar's own projects, taken from their repositories, their live sites or a local run; the RESCUEN screens come from its Google Play listing (a team project published by APURBA INFOTECH).
 - All other content, including the portrait and the certificates, belongs to Durgadas Karmakar.
 
 ## Photo credits

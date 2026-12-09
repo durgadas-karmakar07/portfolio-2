@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Durgadas Karmakar | Full-Stack and Flutter Developer</title>
-  <meta name="description" content="Durgadas Karmakar, full-stack and Flutter developer and B.Tech IT student (2027). Builds RESCUEN, ScanServe, SnapRead and 8SpeedyService.">
+  <meta name="description" content="Durgadas Karmakar, full-stack and Flutter developer and B.Tech IT student (2027). Builds RESCUEN, ScanServe, AnatomyOverview, SnapRead and 8SpeedyService.">
   <meta name="author" content="Durgadas Karmakar">
   <meta name="theme-color" content="#080c17">
   <meta name="color-scheme" content="dark">
@@ -41,7 +41,7 @@
     "email": "mailto:durgadask96@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Raghunathpur", "addressRegion": "West Bengal", "addressCountry": "IN" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bengal College of Engineering & Technology" },
-    "knowsAbout": ["JavaScript", "React", "Node.js", "Express", "MongoDB", "Flutter", "Firebase", "Supabase"],
+    "knowsAbout": ["JavaScript", "React", "Node.js", "Express", "MongoDB", "three.js", "Java", "Flutter", "Firebase", "Supabase"],
     "sameAs": ["https://github.com/durgadas-karmakar07", "https://www.linkedin.com/in/durgadas-karmakar-60ab70429"]
   }
   </script>
@@ -70,7 +70,6 @@
     <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
   </svg>
 
   <!-- Background for the whole page: real photographs of places, changing every few seconds.
@@ -95,7 +94,7 @@
         <a href="#about">About</a>
         <a href="#certifications">Certifications</a>
         <a href="#contact">Contact</a>
-        <a class="nav-resume" href="assets/Durga_Das_Karmakar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="nav-resume" href="assets/Durgadas_Karmakar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
 
       <div class="header-tools">
@@ -103,7 +102,7 @@
           <button type="button" data-mode="day" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg><span>Day</span></button>
           <button type="button" data-mode="night" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg><span>Night</span></button>
         </div>
-        <a class="button button-small header-resume" href="assets/Durga_Das_Karmakar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="button button-small header-resume" href="assets/Durgadas_Karmakar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
           <span class="visually-hidden">Menu</span>
@@ -123,7 +122,7 @@
           <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Final-year B.Tech IT student, open to internships and 2027 graduate roles</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">See my work</a>
-            <a class="button button-secondary" href="assets/Durga_Das_Karmakar_Resume.pdf" download>
+            <a class="button button-secondary" href="assets/Durgadas_Karmakar_Resume.pdf" download>
               <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download resume
             </a>
           </div>
@@ -169,15 +168,19 @@
                 <p class="work-status status-live">Live on Google Play</p>
               </div>
               <p class="work-tagline">Personal safety app, built with a team</p>
-              <p>One touch, or three presses of the volume key even when the phone is locked, raises an SOS. A siren starts, the live location goes to emergency contacts, and RESCUEN users within 1 km are alerted.</p>
+              <figure class="work-shot">
+                <img src="assets/projects/rescuen-1280.webp" srcset="assets/projects/rescuen-640.webp 640w, assets/projects/rescuen-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 112px), 680px" width="1280" height="800" loading="lazy" decoding="async" alt="Three RESCUEN screens from its Google Play listing: the SOS button with a live map, an active SOS with nearby helpers alerted, and the AI safety assistant">
+              </figure>
+              <p>One touch, or three presses of the volume key even when the phone is locked, raises an SOS. A siren starts, the live location goes to emergency contacts, and RESCUEN users within 1 km are alerted. It also has one-tap calls to 112, 1091 and 108, an evidence vault for recordings, a Follow-Me journey mode and a fake call.</p>
               <ul class="work-points">
                 <li>I built the Firebase backend (sign-in, real-time data and storage) and the app's Flutter screens.</li>
+                <li>Designed how users, emergency contacts, alerts and live locations are stored and synced, so an alert reaches people within seconds.</li>
                 <li>Rated 4.8 out of 5 from 5 reviews on Google Play.</li>
               </ul>
               <p class="work-stack">Flutter, Dart, Firebase, GPS</p>
               <p class="work-links">
                 <a href="https://play.google.com/store/apps/details?id=com.officialrescuen.app" target="_blank" rel="noopener noreferrer">Google Play<span class="visually-hidden"> for RESCUEN</span><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
-                <a href="https://github.com/durgadas-karmakar07/RESCUEN" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> for RESCUEN</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+                <a href="https://github.com/durgadas-karmakar07/RESCUEN" target="_blank" rel="noopener noreferrer">Project notes<span class="visually-hidden"> for RESCUEN on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
               </p>
             </div>
           </li>
@@ -190,16 +193,47 @@
                 <p class="work-status status-live">Live, first version done</p>
               </div>
               <p class="work-tagline">QR ordering for small cafés</p>
+              <figure class="work-shot">
+                <img src="assets/projects/scanserve-1280.webp" srcset="assets/projects/scanserve-640.webp 640w, assets/projects/scanserve-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 112px), 680px" width="1280" height="800" loading="lazy" decoding="async" alt="ScanServe owner dashboard on a laptop with today's orders, unpaid money and the live order queue, next to the customer menu on a phone with dish photos and a cart">
+              </figure>
               <p>Customers scan a QR code, order from their own phone with no app or login, and pay after eating by UPI or cash. The kitchen sees each order live and taps Ready once; the owner sees who has not paid.</p>
               <ul class="work-points">
-                <li>Live kitchen screen and order status with Socket.io, while REST handles every change.</li>
+                <li>Owners sign up, build a menu with photos, categories and a sold-out switch, and print a QR poster for the menu board.</li>
+                <li>Live kitchen screen with a sound for new orders; the customer's phone updates over Socket.io, while REST handles every change.</li>
+                <li>Pay after eating: the UPI app opens with the amount filled in, and the money goes straight to the café's own UPI ID with no payment gateway.</li>
                 <li>Prices checked on the server, zod validation, bcrypt and JWT auth, rate limiting and a strict Content Security Policy.</li>
-                <li>Built for a real café in Durgapur.</li>
+                <li>Built for a real café in Durgapur and tested end to end on a real phone with the printed QR.</li>
               </ul>
-              <p class="work-stack">React 19, Express 5, MongoDB, Socket.io, Tailwind CSS</p>
+              <p class="work-stack">React 19, Express 5, MongoDB, Socket.io, Tailwind CSS, Cloudinary</p>
               <p class="work-links">
                 <a href="https://scanserve-cafe.netlify.app" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> for ScanServe</span><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
                 <a href="https://github.com/durgadas-karmakar07/ScanServe" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> for ScanServe</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+              </p>
+            </div>
+          </li>
+
+          <li class="work-item">
+            <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="8.5" r="4"/><path d="M24 12.5v14M16.5 16.5 24 19.5l7.5-3M24 26.5l-5 15M24 26.5l5 15"/><ellipse cx="24" cy="27" rx="20" ry="6.5" stroke-dasharray="2.5 4"/></svg>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="work-title">AnatomyOverview</h3>
+                <p class="work-status status-live">Live, first part done</p>
+              </div>
+              <p class="work-tagline">3D human anatomy atlas in the browser</p>
+              <figure class="work-shot">
+                <img src="assets/projects/anatomyoverview-1280.webp" srcset="assets/projects/anatomyoverview-640.webp 640w, assets/projects/anatomyoverview-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 112px), 680px" width="1280" height="800" loading="lazy" decoding="async" alt="AnatomyOverview atlas showing the organs of the chest and abdomen in 3D, each in its own colour, with the layer list on the left and the liver selected in the details panel">
+              </figure>
+              <p>A free 3D atlas of the human body for students. Turn the body around, peel it layer by layer from the skin down to the organs, search any part by its English or Latin name, and share the exact view as a link.</p>
+              <ul class="work-points">
+                <li>3,693 selectable parts in 18 layers across nine body systems, built from the open Z-Anatomy models. Only the skeleton loads first; other systems load when their layer is switched on.</li>
+                <li>About six million triangles drawn as roughly 40 batched meshes, so all nine systems stay interactive; picking uses a bounding-volume tree built in idle time.</li>
+                <li>Isolate, ghost, hide, multi-select and 50-step undo and redo. The whole view is saved in a short, versioned link.</li>
+                <li>Typo-tolerant search, full keyboard support, and a Blender and Python pipeline that compresses the models with meshoptimizer.</li>
+              </ul>
+              <p class="work-stack">React 19, three.js, React Three Fiber, Zustand, Tailwind CSS, Blender, Python, Vitest</p>
+              <p class="work-links">
+                <a href="https://anatomyoverview.netlify.app/" target="_blank" rel="noopener noreferrer">Live site<span class="visually-hidden"> for AnatomyOverview</span><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+                <a href="https://github.com/durgadas-karmakar07/AnatomyOverview" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> for AnatomyOverview</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
               </p>
             </div>
           </li>
@@ -212,9 +246,14 @@
                 <p class="work-status status-live">Live</p>
               </div>
               <p class="work-tagline">AI webpage summariser</p>
-              <p>Paste any public link. The server keeps only the text a reader would see, and Google Gemini returns a headline, a short summary, key takeaways and the reading time.</p>
+              <figure class="work-shot">
+                <img src="assets/projects/snapread-1280.webp" srcset="assets/projects/snapread-640.webp 640w, assets/projects/snapread-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 112px), 680px" width="1280" height="800" loading="lazy" decoding="async" alt="SnapRead in dark mode: a pasted article link and its brief with a headline, a short summary and numbered key takeaways">
+              </figure>
+              <p>Paste any public link. The server keeps only the text a reader would see, and Google Gemini returns a headline, a short summary, key takeaways, topic tags and the reading time.</p>
               <ul class="work-points">
-                <li>Protection against server-side request forgery, per-IP rate limiting and an offline fallback summariser.</li>
+                <li>Gemini must answer in JSON that matches a schema; the server parses and cleans it before it reaches the browser.</li>
+                <li>The page text is treated as untrusted data in the prompt and escaped against prompt injection, with unit tests for it.</li>
+                <li>Protection against server-side request forgery (checked again after the DNS lookup and on every redirect), per-IP rate limiting and an offline fallback summariser.</li>
                 <li>Unit and Playwright end-to-end tests running in GitHub Actions.</li>
                 <li>Built for an Indus Net Technologies (INT.) assignment.</li>
               </ul>
@@ -234,16 +273,20 @@
                 <p class="work-status status-progress">Preparing for launch</p>
               </div>
               <p class="work-tagline">On-demand roadside mechanics</p>
-              <p>Like ride-hailing, but for vehicle repairs in Durgapur: drop a pin, describe the problem, and the first verified mechanic nearby to accept is tracked live on a map.</p>
+              <figure class="work-shot">
+                <img src="assets/projects/8speedyservice-1280.webp" srcset="assets/projects/8speedyservice-640.webp 640w, assets/projects/8speedyservice-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 112px), 680px" width="1280" height="800" loading="lazy" decoding="async" alt="Store banners of the two apps: 8SpeedyService, Vehicle broke down? Help is on the way, and 8Speedy Partner, Nearby repair jobs on your phone">
+              </figure>
+              <p>Like ride-hailing, but for vehicle repairs in Durgapur: drop a pin, pick the vehicle and the problem, and the first verified mechanic nearby to accept is tracked live on a map. Work starts only when the customer shares a 4-digit Start OTP, and ends with a digital repair bill and a rating.</p>
               <ul class="work-points">
-                <li>Customer and mechanic apps on one Supabase backend with Postgres, PostGIS, row-level security and Edge Functions.</li>
-                <li>Razorpay UPI payments verified on the server, with automatic refunds.</li>
-                <li>An assistant that suggests likely causes and typical repair costs in English, Hindi or Bengali.</li>
+                <li>Two Android apps, one for customers and one for mechanics, on one Supabase backend with Postgres, PostGIS, row-level security and Edge Functions.</li>
+                <li>Mechanics get nearby requests as a full-screen alert that rings like a phone call, with the vehicle, the distance and the customer's voice note.</li>
+                <li>A small platform fee paid by UPI through Razorpay, verified on the server, with automatic refunds; the repair charge goes straight to the mechanic.</li>
+                <li>8Speedy Assist suggests likely causes, urgency and a typical repair cost in English, Hindi or Bengali.</li>
               </ul>
-              <p class="work-note">Built with AI coding assistance.</p>
-              <p class="work-stack">Flutter, Supabase, PostGIS, Razorpay</p>
+              <p class="work-stack">Flutter, Dart, Kotlin, Supabase, PostGIS, Razorpay</p>
               <p class="work-links">
-                <a href="https://github.com/durgadas-karmakar07/8SpeedyService" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> for 8SpeedyService</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+                <a href="https://github.com/durgadas-karmakar07/8SpeedyService" target="_blank" rel="noopener noreferrer">Customer app code<span class="visually-hidden"> for 8SpeedyService</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+                <a href="https://github.com/durgadas-karmakar07/8SpeedyService.Partner" target="_blank" rel="noopener noreferrer">Mechanic app code<span class="visually-hidden"> for 8SpeedyService</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
               </p>
             </div>
           </li>
@@ -256,13 +299,17 @@
                 <p class="work-status status-code">Source code</p>
               </div>
               <p class="work-tagline">E-commerce platform for a single store</p>
-              <p>A shopping storefront and an admin panel for products, inventory, orders, returns and coupons, designed for one store owner.</p>
+              <figure class="work-shot">
+                <img src="assets/projects/aura-store-1280.webp" srcset="assets/projects/aura-store-640.webp 640w, assets/projects/aura-store-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 112px), 680px" width="1280" height="800" loading="lazy" decoding="async" alt="AURA storefront home page with a featured product, and the store admin dashboard with revenue, orders, stock alerts and website health">
+              </figure>
+              <p>A shopping storefront and an admin panel for products, inventory, orders, returns and coupons, designed for one store owner. Shoppers get search with filters, size and colour variants, a wishlist and a six-step order tracker.</p>
               <ul class="work-points">
-                <li>An order state machine and an inventory audit log on the backend.</li>
-                <li>Razorpay-ready checkout with payments verified on the server.</li>
-                <li>Admin analytics, CSV reports and 17 integration tests with Vitest.</li>
+                <li>A strict order state machine on the backend, and an inventory audit log that records who changed stock, when and why.</li>
+                <li>Admin dashboard with KPIs from the database, revenue charts, returns and refunds, a coupon engine and CSV reports.</li>
+                <li>Razorpay-ready checkout with payments verified on the server, plus a demo payment mode.</li>
+                <li>17 integration tests with Vitest; it falls back to an in-memory MongoDB when no database is running.</li>
               </ul>
-              <p class="work-stack">React, TypeScript, Tailwind CSS, Express, MongoDB</p>
+              <p class="work-stack">React, TypeScript, Tailwind CSS, Express, MongoDB, Zod, Recharts, Vitest</p>
               <p class="work-links">
                 <a href="https://github.com/durgadas-karmakar07/E-Commerce-Website" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> for AURA Lifestyle Store</span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
               </p>
@@ -277,9 +324,14 @@
                 <p class="work-status status-code">Prototype</p>
               </div>
               <p class="work-tagline">Exam portal in the browser, my first web project</p>
+              <figure class="work-shot">
+                <img src="assets/projects/online-exam-1280.webp" srcset="assets/projects/online-exam-640.webp 640w, assets/projects/online-exam-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 112px), 680px" width="1280" height="800" loading="lazy" decoding="async" alt="Student dashboard with upcoming, active and submitted exams, and a timed multiple-choice question with a question palette">
+              </figure>
               <p>Admins write multiple-choice papers and publish grade cards; students sign in with their roll number, take a timed test and see their result straight away.</p>
               <ul class="work-points">
-                <li>Countdown timer, automatic marking and printable grade cards with letter grades and SGPA.</li>
+                <li>Countdown timer with automatic submission, a question palette and mark for review; answers survive a page refresh.</li>
+                <li>Exam integrity checks in the browser: switching tabs, restricted shortcuts or split screen give a warning, and three warnings submit the exam.</li>
+                <li>Results published in batches, and printable grade cards with letter grades and SGPA.</li>
                 <li>One-time passwords by email through EmailJS; data stays in the browser, as there is no backend yet.</li>
               </ul>
               <p class="work-stack">HTML, CSS, JavaScript, EmailJS</p>
@@ -343,11 +395,12 @@
             <h3 class="skill-group-title">Web</h3>
             <dl class="skill-list">
               <div><dt>JavaScript</dt><dd>Every web project</dd></div>
-              <div><dt>React</dt><dd>ScanServe, SnapRead</dd></div>
+              <div><dt>React</dt><dd>ScanServe, AnatomyOverview, SnapRead</dd></div>
               <div><dt>Node.js and Express</dt><dd>ScanServe, SnapRead</dd></div>
               <div><dt>MongoDB and Mongoose</dt><dd>ScanServe, AURA</dd></div>
               <div><dt>REST APIs and JWT</dt><dd>ScanServe, AURA</dd></div>
               <div><dt>Socket.io</dt><dd>ScanServe</dd></div>
+              <div><dt>three.js and React Three Fiber</dt><dd>AnatomyOverview</dd></div>
               <div><dt>TypeScript</dt><dd>SnapRead, at a basic level</dd></div>
               <div><dt>HTML and CSS</dt><dd>This site</dd></div>
             </dl>
@@ -367,7 +420,8 @@
             <h3 class="skill-group-title">Computer science</h3>
             <dl class="skill-list">
               <div><dt>Data structures and algorithms</dt><dd>Daily practice in C++</dd></div>
-              <div><dt>Python</dt><dd>AI internship</dd></div>
+              <div><dt>Java</dt><dd>Wipro TalentNext Java Full Stack course</dd></div>
+              <div><dt>Python</dt><dd>AI internship, AnatomyOverview model scripts</dd></div>
               <div><dt>DBMS and SQL</dt><dd>Coursework and a 34-hour course</dd></div>
               <div><dt>Object-oriented programming</dt><dd>Coursework</dd></div>
               <div><dt>Machine learning basics</dt><dd>EDU TANTR and Cursa</dd></div>
@@ -441,17 +495,30 @@
             data-cert-issuer="Oracle University"
             data-cert-date="September 2, 2026"
             data-cert-id="331303761ODCOFA"
-            data-cert-note="Oracle Certified Foundations Associate, recognised by Oracle Corporation.">
+            data-cert-note="Oracle Certified Foundations Associate, recognised by Oracle Corporation."
+            data-cert-verify="https://catalog-education.oracle.com/ords/certview/sharebadge?id=A9E4FE675C580543C44A86F9BBC0BF719E8B6FA58867637400950E355DA54FB4"
+            data-cert-verify-label="Oracle's credential page">
             <button class="cert-open" type="button">
               <img src="assets/certificates/thumbs/oracle-data-center-foundations.jpg" alt="" width="560" height="396" loading="lazy" decoding="async">
               <span class="cert-title">Oracle Data Center Operations Certified Foundations Associate</span>
               <span class="cert-meta">Oracle University, September 2026</span>
             </button>
           </li>
-          <li class="cert cert-text-only">
-            <div class="cert-placeholder" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></div>
-            <p class="cert-title">OCI 2025 Certified Generative AI Professional</p>
-            <p class="cert-meta">Oracle University. Certificate available on request.</p>
+          <li class="cert"
+            data-cert-img="assets/certificates/wipro-talentnext-java-full-stack.jpg"
+            data-cert-name="Java Full Stack, TalentNext Digital Skills Readiness Program"
+            data-cert-issuer="Wipro TalentNext"
+            data-cert-date="July to October 2026"
+            data-cert-id="TNext-SE-2026-J_260300169"
+            data-cert-note="Tech skill course completion certificate from Wipro Limited."
+            data-cert-verify="https://drive.google.com/file/d/1tzhl1sWzopzVVnQky_HXTbiKFNI2cjta/view?usp=drivesdk"
+            data-cert-verify-prefix="See the original PDF on "
+            data-cert-verify-label="Google Drive">
+            <button class="cert-open" type="button">
+              <img src="assets/certificates/thumbs/wipro-talentnext-java-full-stack.jpg" alt="" width="560" height="396" loading="lazy" decoding="async">
+              <span class="cert-title">Java Full Stack, TalentNext Digital Skills Readiness Program</span>
+              <span class="cert-meta">Wipro, October 2026</span>
+            </button>
           </li>
           <li class="cert"
             data-cert-img="assets/certificates/edutantr-ai-internship.jpg"

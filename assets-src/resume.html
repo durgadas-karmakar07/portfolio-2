@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Source of public/assets/Durgadas_Karmakar_Resume.pdf (one A4 page).
+  To update: edit this file, open it in Chrome, Print > Save as PDF, paper A4,
+  margins Default (the page sets its own), "Background graphics" on.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Durgadas Karmakar | Resume</title>
+<style>
+  @page { size: A4; margin: 9mm 12mm 8mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.28;
+    color: #1f2937;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; padding-bottom: 6pt; border-bottom: 1.4pt solid #1e3a8a; }
+  h1 { font-size: 20pt; letter-spacing: 0.06em; color: #0f172a; font-weight: 700; }
+  .role { margin-top: 1pt; font-size: 10.5pt; color: #1e3a8a; font-weight: 600; }
+  .contact { margin-top: 3pt; font-size: 8.9pt; color: #374151; }
+  .contact span + span::before { content: "|"; margin: 0 5pt; color: #9ca3af; }
+  .contact a { color: #1e3a8a; }
+
+  h2 {
+    margin: 6.5pt 0 2.5pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 0.6pt solid #cbd5e1;
+    font-size: 9.8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1e3a8a;
+  }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .row .when, .row .links { flex-shrink: 0; color: #4b5563; font-size: 8.9pt; }
+  .links a { color: #1e3a8a; }
+  .links a + a::before { content: "·"; margin: 0 4pt; color: #9ca3af; }
+  .title { font-weight: 700; color: #0f172a; }
+  .sub { color: #4b5563; }
+  .stack { color: #4b5563; font-style: italic; font-size: 8.9pt; }
+
+  .item + .item { margin-top: 3pt; }
+  ul { margin: 1.5pt 0 0 12pt; }
+  li { margin-top: 1pt; }
+  li::marker { color: #64748b; }
+
+  .skills { display: grid; grid-template-columns: 92pt 1fr; gap: 1.5pt 8pt; }
+  .skills dt { font-weight: 700; color: #0f172a; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>DURGADAS KARMAKAR</h1>
+    <p class="role">Full-Stack and Flutter Developer · B.Tech IT (2027)</p>
+    <p class="contact">
+      <span>Raghunathpur, Purulia, West Bengal</span>
+      <span><a href="tel:+919635297320">+91 96352 97320</a></span>
+      <span><a href="mailto:durgadask96@gmail.com">durgadask96@gmail.com</a></span>
+    </p>
+    <p class="contact">
+      <span><a href="https://www.linkedin.com/in/durgadas-karmakar-60ab70429">linkedin.com/in/durgadas-karmakar-60ab70429</a></span>
+      <span><a href="https://github.com/durgadas-karmakar07">github.com/durgadas-karmakar07</a></span>
+      <span><a href="https://durgadaskarmakarportfolio.netlify.app/">durgadaskarmakarportfolio.netlify.app</a></span>
+    </p>
+  </header>
+
+  <h2>Summary</h2>
+  <p>Final-year B.Tech IT student (2027) who builds and ships web and mobile apps: RESCUEN (team app live on Google Play), ScanServe (QR ordering built for a real café), AnatomyOverview (3D anatomy atlas in the browser) and SnapRead (AI summariser). I care about validation, security and tests. Looking for SDE, full-stack or mobile internships and 2027 graduate roles.</p>
+
+  <h2>Education</h2>
+  <div class="item row">
+    <p><span class="title">B.Tech in Information Technology</span>, <span class="sub">Bengal College of Engineering &amp; Technology (BCET), Durgapur</span></p>
+    <p class="when">2023 – 2027</p>
+  </div>
+  <div class="item row">
+    <p><span class="title">Higher Secondary (Science)</span>, <span class="sub">Raghunathpur High School, Raghunathpur</span></p>
+    <p class="when">2023</p>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">App Developer, Firebase backend and UI</span>, <span class="sub">RESCUEN (team project, published by APURBA INFOTECH)</span></p>
+      <p class="when">Oct 2025 – Mar 2026</p>
+    </div>
+    <ul>
+      <li>Set up Firebase sign-in, real-time sync and storage; designed how users, emergency contacts, alerts and live locations are stored and synced.</li>
+      <li>Built the app's Flutter screens and shipped with the team to a public Google Play release (4.8/5 from 5 reviews).</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">Artificial Intelligence Intern</span>, <span class="sub">EDU TANTR (remote)</span></p>
+      <p class="when">Aug 2025 – Oct 2025</p>
+    </div>
+    <ul>
+      <li>Three-month programme in Python, machine learning and computer vision; worked on AI model integration and data handling; received a letter of recommendation.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">ScanServe</span>, <span class="sub">QR ordering for small cafés</span> <span class="stack">React 19, Express 5, MongoDB, Socket.io</span></p>
+      <p class="links"><a href="https://scanserve-cafe.netlify.app">Live</a><a href="https://github.com/durgadas-karmakar07/ScanServe">GitHub</a></p>
+    </div>
+    <ul>
+      <li>Customers order from a QR with no app or login and pay after eating by UPI or cash; live kitchen screen and order status over Socket.io.</li>
+      <li>Server-side price checks, zod validation, bcrypt and JWT auth, rate limiting and a strict CSP; built for a real café in Durgapur.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">AnatomyOverview</span>, <span class="sub">3D human anatomy atlas</span> <span class="stack">React 19, three.js, React Three Fiber, Zustand</span></p>
+      <p class="links"><a href="https://anatomyoverview.netlify.app/">Live</a><a href="https://github.com/durgadas-karmakar07/AnatomyOverview">GitHub</a></p>
+    </div>
+    <ul>
+      <li>3,693 selectable parts in 18 layers; peel, isolate, ghost, English and Latin search, undo and redo, and shareable view links.</li>
+      <li>About six million triangles batched into roughly 40 meshes to stay interactive; Blender and Python model pipeline with meshoptimizer.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">SnapRead</span>, <span class="sub">AI webpage summariser</span> <span class="stack">React, TypeScript, Express, Gemini API, Playwright</span></p>
+      <p class="links"><a href="https://snapread01.netlify.app">Live</a><a href="https://github.com/durgadas-karmakar07/SnapRead">GitHub</a></p>
+    </div>
+    <ul>
+      <li>Gemini structured JSON output, SSRF protection, prompt-injection escaping, per-IP rate limiting, an offline fallback, and unit and Playwright tests in GitHub Actions.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">8SpeedyService</span>, <span class="sub">on-demand roadside mechanics (pre-launch)</span> <span class="stack">Flutter, Supabase (PostgreSQL, PostGIS), Razorpay</span></p>
+      <p class="links"><a href="https://github.com/durgadas-karmakar07/8SpeedyService">GitHub</a></p>
+    </div>
+    <ul>
+      <li>Customer and mechanic apps on one Supabase backend: row-level security, Edge Functions, live tracking, Start OTP and server-verified Razorpay UPI payments with refunds.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">AURA Lifestyle Store</span>, <span class="sub">single-store e-commerce</span> <span class="stack">React, TypeScript, Express, MongoDB</span></p>
+      <p class="links"><a href="https://github.com/durgadas-karmakar07/E-Commerce-Website">GitHub</a></p>
+    </div>
+    <ul>
+      <li>Storefront and admin panel with an order state machine, inventory audit log, coupons, returns, CSV reports and 17 Vitest integration tests.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row">
+      <p><span class="title">Online Examination System</span>, <span class="sub">exam portal prototype</span> <span class="stack">HTML, CSS, JavaScript</span></p>
+      <p class="links"><a href="https://online-examination-system-dk.netlify.app/">Live</a><a href="https://github.com/durgadas-karmakar07/Online-Examination-System">GitHub</a></p>
+    </div>
+    <ul>
+      <li>Timed MCQ tests with auto-submit, exam integrity warnings and printable grade cards with SGPA; data kept in the browser.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>JavaScript, TypeScript (basic), Dart, Java, Python, C, C++</dd>
+    <dt>Web</dt><dd>React, Node.js, Express, MongoDB, REST APIs, JWT, Socket.io, three.js, HTML, CSS, Tailwind CSS</dd>
+    <dt>Mobile and cloud</dt><dd>Flutter, Firebase, Supabase (PostgreSQL, PostGIS), Razorpay, Gemini API, Google Play Console</dd>
+    <dt>Tools</dt><dd>Git, GitHub Actions, Netlify, Render, Playwright, Vitest, Postman, VS Code</dd>
+    <dt>Core CS</dt><dd>Data structures and algorithms (C++), DBMS and SQL, object-oriented programming</dd>
+    <dt>Spoken</dt><dd>Bengali, English, Hindi</dd>
+  </dl>
+
+  <h2>Certifications</h2>
+  <ul>
+    <li><span class="title">Oracle Data Center Operations Certified Foundations Associate</span>, Oracle University, Sep 2026 (ID 331303761ODCOFA)</li>
+    <li><span class="title">Java Full Stack</span>, Wipro TalentNext Digital Skills Readiness Program, Jul – Oct 2026 (ID TNext-SE-2026-J_260300169)</li>
+    <li><span class="title">Artificial Intelligence Internship and Course Completion</span>, EDU TANTR, 2025, with a letter of recommendation</li>
+    <li><span class="title">Database Systems</span> (34 hours), <span class="title">Machine Learning</span> and <span class="title">Full Stack Web Development</span>, Cursa, May 2026</li>
+  </ul>
+</body>
+</html>

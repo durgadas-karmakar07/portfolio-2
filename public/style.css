@@ -564,6 +564,20 @@ main { position: relative; z-index: 1; }
 
 .work-body > p:not(.work-tagline, .work-status) { max-width: 64ch; margin-top: 12px; }
 
+/* One picture per project: real screens, kept at 16:10 so the list lines up */
+.work-shot { max-width: 680px; margin: 16px 0 4px; }
+
+.work-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-surface);
+  background: var(--surface);
+  box-shadow: 0 18px 44px rgba(3, 5, 10, 0.45);
+}
+
 .work-points {
   max-width: 64ch;
   margin-top: 12px;
@@ -574,7 +588,6 @@ main { position: relative; z-index: 1; }
 .work-points li + li { margin-top: 6px; }
 .work-points li::marker { color: var(--text-3); }
 
-.work-body > .work-note { color: var(--text-3); font-size: 0.9375rem; }
 .work-body > .work-stack { margin-top: 14px; color: var(--text-3); font-size: 0.9375rem; }
 
 .work-body > .work-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
@@ -699,29 +712,20 @@ main { position: relative; z-index: 1; }
   cursor: zoom-in;
 }
 
-.cert-open img,
-.cert-placeholder {
+.cert-open img {
   width: 100%;
   aspect-ratio: 560 / 396;
   margin-bottom: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
+  object-fit: cover;
+  opacity: 0.88;
+  transition: opacity 0.2s var(--ease);
 }
 
-.cert-open img { object-fit: cover; opacity: 0.88; transition: opacity 0.2s var(--ease); }
 .cert-open:hover img,
 .cert-open:focus-visible img { opacity: 1; }
 .cert-open:hover .cert-title { text-decoration: underline; text-underline-offset: 4px; }
-
-.cert-placeholder {
-  display: grid;
-  place-items: center;
-  border-style: dashed;
-  border-color: var(--line-strong);
-  color: var(--text-3);
-}
-
-.cert-placeholder .icon { width: 28px; height: 28px; }
 
 .cert-title { display: block; font-weight: 600; line-height: 1.35; }
 .cert-meta { display: block; color: var(--text-3); font-size: 0.9375rem; }
@@ -886,8 +890,9 @@ main { position: relative; z-index: 1; }
 .modal-issuer { color: var(--accent); font-size: 0.9375rem; font-weight: 600; }
 .modal-title { font-size: 1.25rem; font-weight: 650; font-stretch: 92%; line-height: 1.3; }
 .modal-body { flex: 1; min-height: 0; overflow-y: auto; }
-.modal-image { overflow: hidden; border-radius: 8px; background: #f8fafc; }
-.modal-image img { width: 100%; height: auto; }
+.modal-image { display: flex; justify-content: center; overflow: hidden; border-radius: 8px; background: #f8fafc; }
+/* Landscape certificates fill the width; portrait ones fit the screen height */
+.modal-image img { width: auto; max-width: 100%; height: auto; max-height: min(70dvh, 900px); }
 
 .modal-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .modal-facts dt { color: var(--text-3); font-size: 0.875rem; }

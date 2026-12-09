@@ -346,8 +346,14 @@
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = `${url.host}${url.pathname}`;
-      note.append('Verify it at ', link, ' with the credential ID.');
+      if (data.certVerifyLabel) {
+        // A direct link to this one credential, so no ID needs to be typed in
+        link.textContent = data.certVerifyLabel;
+        note.append(data.certVerifyPrefix || 'Verify it on ', link, '.');
+      } else {
+        link.textContent = `${url.host}${url.pathname}`;
+        note.append('Verify it at ', link, ' with the credential ID.');
+      }
     }
 
     certTrigger = trigger;
